@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagon Alley - Wizarding World Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="shops.css">
+    <link rel="stylesheet" href="characters.css">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Loading Screen -->
+        <div class="loading-screen" id="loadingScreen">
+            <div class="hogwarts-crest">
+                <div class="crest-inner">
+                    <div class="house-symbols">
+                        <div class="symbol gryffindor">🦁</div>
+                        <div class="symbol slytherin">🐍</div>
+                        <div class="symbol ravenclaw">🦅</div>
+                        <div class="symbol hufflepuff">🦡</div>
+                    </div>
+                    <div class="crest-text">HOGWARTS</div>
+                </div>
+            </div>
+            <div class="loading-text">Entering the Wizarding World...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+
+        <!-- Main Game Interface -->
+        <div class="main-interface" id="mainInterface" style="display: none;">
+            <!-- Header -->
+            <header class="game-header">
+                <div class="player-info">
+                    <div class="player-avatar" id="playerAvatar">🧙‍♂️</div>
+                    <div class="player-details">
+                        <div class="player-name" id="playerName">New Wizard</div>
+                        <div class="player-level">Level <span id="playerLevel">1</span></div>
+                        <div class="player-house" id="playerHouse">Unassigned</div>
+                    </div>
+                </div>
+                
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">💰</span>
+                        <span class="stat-value" id="galleons">100</span>
+                        <span class="stat-label">Galleons</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">⚡</span>
+                        <span class="stat-value" id="energy">100</span>
+                        <span class="stat-label">Energy</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🎯</span>
+                        <span class="stat-value" id="experience">0</span>
+                        <span class="stat-label">XP</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🕰️</span>
+                        <span class="stat-value" id="timeRemaining">--:--</span>
+                        <span class="stat-label">Time</span>
+                    </div>
+                </div>
+
+                <div class="header-controls">
+                    <button class="header-btn" onclick="toggleInventory()">🎒</button>
+                    <button class="header-btn" onclick="toggleCharacter()">👤</button>
+                    <button class="header-btn" onclick="toggleJobs()">💼</button>
+                    <button class="header-btn" onclick="toggleSettings()">⚙️</button>
+                    <button class="header-btn" onclick="toggleHelp()">❓</button>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Diagon Alley Map -->
+                <div class="alley-map" id="alleyMap">
+                    <div class="map-title">
+                        <h1>DIAGON ALLEY</h1>
+                        <p class="map-subtitle">The heart of the British wizarding world</p>
+                    </div>
+                    
+                    <div class="map-container">
+                        <div class="map-grid">
+                            <!-- Row 1: Main Street -->
+                            <div class="map-row main-street">
+                                <div class="map-shop entrance" onclick="enterShop('leaky-cauldron')">
+                                    <div class="shop-icon">🍺</div>
+                                    <div class="shop-name">Leaky Cauldron</div>
+                                    <div class="shop-desc">Entrance from Muggle London</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('flourish-botts')">
+                                    <div class="shop-icon">📚</div>
+                                    <div class="shop-name">Flourish & Blotts</div>
+                                    <div class="shop-desc">Magical Books & Literature</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('ollivanders')">
+                                    <div class="shop-icon">🪄</div>
+                                    <div class="shop-name">Ollivanders</div>
+                                    <div class="shop-desc">Makers of Fine Wands</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('apothecary')">
+                                    <div class="shop-icon">🧪</div>
+                                    <div class="shop-name">Apothecary</div>
+                                    <div class="shop-desc">Potions & Ingredients</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('eeylops')">
+                                    <div class="shop-icon">🦉</div>
+                                    <div class="shop-name">Eeylops Owl</div>
+                                    <div class="shop-desc">Magical Post Delivery</div>
+                                </div>
+                            </div>
+
+                            <!-- Row 2: Central Plaza -->
+                            <div class="map-row central-plaza">
+                                <div class="map-shop" onclick="enterShop('gringotts')">
+                                    <div class="shop-icon">🏦</div>
+                                    <div class="shop-name">Gringotts Bank</div>
+                                    <div class="shop-desc">Wizarding Bank & Vaults</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('menagerie')">
+                                    <div class="shop-icon">🐾</div>
+                                    <div class="shop-name">Magical Menagerie</div>
+                                    <div class="shop-desc">Magical Creatures & Pets</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('twilfitt')">
+                                    <div class="shop-icon">👗</div>
+                                    <div class="shop-name">Twilfitt & Tattings</div>
+                                    <div class="shop-desc">Robes & Formal Wear</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('quality-quidditch')">
+                                    <div class="shop-icon">🏆</div>
+                                    <div class="shop-name">Quality Quidditch</div>
+                                    <div class="shop-desc">Brooms & Equipment</div>
+                                </div>
+                            </div>
+
+                            <!-- Row 3: Specialty Shops -->
+                            <div class="map-row specialty-shops">
+                                <div class="map-shop" onclick="enterShop('wiseacre')">
+                                    <div class="shop-icon">🔮</div>
+                                    <div class="shop-name">Wiseacre's</div>
+                                    <div class="shop-desc">Magical Instruments</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('scribbulus')">
+                                    <div class="shop-icon">✒️</div>
+                                    <div class="shop-name">Scribbulus</div>
+                                    <div class="shop-desc">Writing Supplies</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('potage')">
+                                    <div class="shop-icon">🍲</div>
+                                    <div class="shop-name">Potage's Cauldron</div>
+                                    <div class="shop-desc">Cauldrons & Equipment</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('madam-malkins')">
+                                    <div class="shop-icon">🧵</div>
+                                    <div class="shop-name">Madam Malkin's</div>
+                                    <div class="shop-desc">School Uniforms</div>
+                                </div>
+                            </div>
+
+                            <!-- Row 4: Entertainment & Food -->
+                            <div class="map-row entertainment">
+                                <div class="map-shop" onclick="enterShop('florean-fortescue')">
+                                    <div class="shop-icon">🍦</div>
+                                    <div class="shop-name">Florean Fortescue's</div>
+                                    <div class="shop-desc">Ice Cream Parlor</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('weasleys-wizard')">
+                                    <div class="shop-icon">🎭</div>
+                                    <div class="shop-name">Weasleys' Wizard Wheezes</div>
+                                    <div class="shop-desc">Joke Shop & Novelties</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('sugarplums')">
+                                    <div class="shop-icon">🍬</div>
+                                    <div class="shop-name">Sugarplum's Sweets</div>
+                                    <div class="shop-desc">Magical Confectionery</div>
+                                </div>
+                                
+                                <div class="map-shop" onclick="enterShop('rosmerta')">
+                                    <div class="shop-icon">🍷</div>
+                                    <div class="shop-name">Madam Rosmerta's</div>
+                                    <div class="shop-desc">Fine Wizarding Beverages</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shop Interface (Hidden by default) -->
+                <div class="shop-interface" id="shopInterface" style="display: none;">
+                    <div class="shop-header">
+                        <button class="back-btn" onclick="exitShop()">← Back to Diagon Alley</button>
+                        <div class="shop-title-container">
+                            <h2 class="shop-title" id="shopTitle">Shop Name</h2>
+                            <p class="shop-subtitle" id="shopSubtitle">Shop description</p>
+                        </div>
+                    </div>
+                    
+                    <div class="shop-content" id="shopContent">
+                        <!-- Shop content will be populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Character Interface (Hidden by default) -->
+                <div class="character-interface" id="characterInterface" style="display: none;">
+                    <div class="character-header">
+                        <button class="back-btn" onclick="closeCharacter()">← Back to Diagon Alley</button>
+                        <h2>Character Profile</h2>
+                    </div>
+                    
+                    <div class="character-content">
+                        <div class="character-avatar-section">
+                            <div class="character-avatar" id="charAvatar">🧙‍♂️</div>
+                            <div class="character-info">
+                                <h3 id="charName">Wizard Name</h3>
+                                <p id="charHouse">House: Gryffindor</p>
+                                <p id="charLevel">Level: 1</p>
+                                <p id="charExperience">Experience: 0 / 1000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="character-stats">
+                            <h4>Magical Abilities</h4>
+                            <div class="stat-grid">
+                                <div class="stat-item">
+                                    <span class="stat-name">Charms</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 45%"></div>
+                                    </div>
+                                    <span class="stat-value">45</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-name">Transfiguration</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 32%"></div>
+                                    </div>
+                                    <span class="stat-value">32</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-name">Potions</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 28%"></div>
+                                    </div>
+                                    <span class="stat-value">28</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-name">Herbology</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 51%"></div>
+                                    </div>
+                                    <span class="stat-value">51</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-name">Defense</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 38%"></div>
+                                    </div>
+                                    <span class="stat-value">38</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-name">Flying</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 67%"></div>
+                                    </div>
+                                    <span class="stat-value">67</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="character-achievements">
+                            <h4>Achievements</h4>
+                            <div class="achievement-grid" id="achievementGrid">
+                                <!-- Achievements will be populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Interface (Hidden by default) -->
+                <div class="inventory-interface" id="inventoryInterface" style="display: none;">
+                    <div class="inventory-header">
+                        <button class="back-btn" onclick="closeInventory()">← Back to Diagon Alley</button>
+                        <h2>Inventory</h2>
+                    </div>
+                    
+                    <div class="inventory-content">
+                        <div class="inventory-tabs">
+                            <button class="tab-btn active" onclick="switchInventoryTab('items')">Items</button>
+                            <button class="tab-btn" onclick="switchInventoryTab('equipment')">Equipment</button>
+                            <button class="tab-btn" onclick="switchInventoryTab('consumables')">Consumables</button>
+                            <button class="tab-btn" onclick="switchInventoryTab('collectibles')">Collectibles</button>
+                        </div>
+                        
+                        <div class="inventory-grid" id="inventoryGrid">
+                            <!-- Inventory items will be populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jobs Interface (Hidden by default) -->
+                <div class="jobs-interface" id="jobsInterface" style="display: none;">
+                    <div class="jobs-header">
+                        <button class="back-btn" onclick="closeJobs()">← Back to Diagon Alley</button>
+                        <h2>Jobs & Work</h2>
+                    </div>
+                    
+                    <div class="jobs-content">
+                        <div class="jobs-intro">
+                            <h3>Available Jobs</h3>
+                            <p>Click on a job to work and earn galleons! Each job has a cooldown period.</p>
+                        </div>
+                        
+                        <div class="jobs-grid">
+                            <div class="job-card" onclick="workJob('broomstick')">
+                                <div class="job-icon">🧹</div>
+                                <h4>Broomstick Cleaner</h4>
+                                <p>Clean and polish broomsticks at Quality Quidditch Supplies</p>
+                                <div class="job-reward">+1 Galleon</div>
+                                <div class="job-cooldown" id="broomstick-cooldown"></div>
+                            </div>
+                            <div class="job-card" onclick="workJob('cauldron')">
+                                <div class="job-icon">⚗️</div>
+                                <h4>Cauldron Scrubber</h4>
+                                <p>Scrub cauldrons clean at Potage's Cauldron Shop</p>
+                                <div class="job-reward">+1 Galleon</div>
+                                <div class="job-cooldown" id="cauldron-cooldown"></div>
+                            </div>
+                            <div class="job-card" onclick="workJob('books')">
+                                <div class="job-icon">📚</div>
+                                <h4>Book Organizer</h4>
+                                <p>Organize books at Flourish & Blotts</p>
+                                <div class="job-reward">+1 Galleon</div>
+                                <div class="job-cooldown" id="books-cooldown"></div>
+                            </div>
+                            <div class="job-card" onclick="workJob('potions')">
+                                <div class="job-icon">🧪</div>
+                                <h4>Potion Assistant</h4>
+                                <p>Help prepare ingredients at the Apothecary</p>
+                                <div class="job-reward">+1 Galleon</div>
+                                <div class="job-cooldown" id="potions-cooldown"></div>
+                            </div>
+                            <div class="job-card" onclick="workJob('sweets')">
+                                <div class="job-icon">🍬</div>
+                                <h4>Sweets Packer</h4>
+                                <p>Pack sweets at Sugarplum's Sweets Shop</p>
+                                <div class="job-reward">+1 Galleon</div>
+                                <div class="job-cooldown" id="sweets-cooldown"></div>
+                            </div>
+                            <div class="job-card" onclick="workJob('owls')">
+                                <div class="job-icon">🦉</div>
+                                <h4>Owl Feeder</h4>
+                                <p>Feed and care for owls at Eeylops Owl Emporium</p>
+                                <div class="job-reward">+1 Galleon</div>
+                                <div class="job-cooldown" id="owls-cooldown"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="jobs-stats">
+                            <h4>Work Statistics</h4>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">Jobs Completed Today:</span>
+                                    <span class="stat-value" id="jobs-completed-today">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Total Galleons Earned:</span>
+                                    <span class="stat-value" id="total-galleons-earned">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Work Streak:</span>
+                                    <span class="stat-value" id="work-streak">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Interface (Hidden by default) -->
+                <div class="settings-interface" id="settingsInterface" style="display: none;">
+                    <div class="settings-header">
+                        <button class="back-btn" onclick="closeSettings()">← Back to Diagon Alley</button>
+                        <h2>Settings</h2>
+                    </div>
+                    
+                    <div class="settings-content">
+                        <div class="setting-group">
+                            <h4>Game Settings</h4>
+                            <div class="setting-item">
+                                <label>Sound Effects</label>
+                                <input type="checkbox" id="soundEffects" checked>
+                            </div>
+                            <div class="setting-item">
+                                <label>Background Music</label>
+                                <input type="checkbox" id="backgroundMusic" checked>
+                            </div>
+                            <div class="setting-item">
+                                <label>Animations</label>
+                                <input type="checkbox" id="animations" checked>
+                            </div>
+                            <div class="setting-item">
+                                <label>Auto-save</label>
+                                <input type="checkbox" id="autoSave" checked>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h4>Display Settings</h4>
+                            <div class="setting-item">
+                                <label>Theme</label>
+                                <select id="themeSelect">
+                                    <option value="classic">Classic</option>
+                                    <option value="dark">Dark</option>
+                                    <option value="light">Light</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Font Size</label>
+                                <select id="fontSizeSelect">
+                                    <option value="small">Small</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="large">Large</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h4>Account</h4>
+                            <button class="save-btn" onclick="saveGame()">Save Game</button>
+                            <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Interface (Hidden by default) -->
+                <div class="help-interface" id="helpInterface" style="display: none;">
+                    <div class="help-header">
+                        <button class="back-btn" onclick="closeHelp()">← Back to Diagon Alley</button>
+                        <h2>Help & Tutorial</h2>
+                    </div>
+                    
+                    <div class="help-content">
+                        <div class="help-section">
+                            <h4>Getting Started</h4>
+                            <p>Welcome to Diagon Alley! This is your gateway to the wizarding world. Here's how to get started:</p>
+                            <ul>
+                                <li><strong>Explore Shops:</strong> Click on any shop to enter and browse their wares</li>
+                                <li><strong>Buy Items:</strong> Purchase magical items to enhance your character</li>
+                                <li><strong>Complete Tasks:</strong> Take on jobs and quests to earn galleons and experience</li>
+                                <li><strong>Level Up:</strong> Gain experience to unlock new abilities and shops</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="help-section">
+                            <h4>Game Mechanics</h4>
+                            <ul>
+                                <li><strong>Energy:</strong> Most actions require energy, which regenerates over time</li>
+                                <li><strong>Galleons:</strong> The wizarding currency used to purchase items</li>
+                                <li><strong>Experience:</strong> Gain XP through various activities to level up</li>
+                                <li><strong>Inventory:</strong> Manage your collected items and equipment</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="help-section">
+                            <h4>Jobs & Work</h4>
+                            <ul>
+                                <li><strong>Available Jobs:</strong> Click the 💼 button to access various jobs in Diagon Alley</li>
+                                <li><strong>Earn Galleons:</strong> Complete jobs to earn 1 galleon and 10 XP each</li>
+                                <li><strong>Energy Cost:</strong> Each job requires 5 energy to complete</li>
+                                <li><strong>Cooldowns:</strong> Jobs have 5-minute cooldowns between uses</li>
+                                <li><strong>Work Streaks:</strong> Work daily to build streaks and unlock achievements</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="help-section">
+                            <h4>Tips & Tricks</h4>
+                            <ul>
+                                <li>Visit different shops regularly as inventory changes</li>
+                                <li>Save your galleons for rare and powerful items</li>
+                                <li>Complete daily tasks for bonus rewards</li>
+                                <li>Join a house to unlock special abilities</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer class="game-footer">
+                <div class="footer-info">
+                    <span>Diagon Alley - Wizarding World Adventure</span>
+                    <span>Version 1.0</span>
+                </div>
+                <div class="footer-links">
+                    <button onclick="toggleHelp()">Help</button>
+                    <button onclick="toggleSettings()">Settings</button>
+                    <button onclick="saveGame()">Save</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Modal System -->
+    <div class="modal-overlay" id="modalOverlay" style="display: none;">
+        <div class="modal-content" id="modalContent">
+            <!-- Modal content will be populated dynamically -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="game-engine.js"></script>
+    <script src="shops-data.js"></script>
+    <script src="characters-data.js"></script>
+    <script src="items-data.js"></script>
+    <script src="quests-data.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

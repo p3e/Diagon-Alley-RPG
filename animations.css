@@ -1,0 +1,844 @@
+/* Magical Animations for Diagon Alley */
+
+/* Loading Animations */
+@keyframes crestGlow {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 50px var(--shadow-light);
+    }
+    50% { 
+        transform: scale(1.05);
+        box-shadow: 0 0 80px var(--shadow-light);
+    }
+}
+
+@keyframes textPulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+@keyframes loadingProgress {
+    0% { width: 0%; }
+    50% { width: 70%; }
+    100% { width: 100%; }
+}
+
+/* Entrance Animations */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Fade Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scale Animations */
+@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes scaleOut {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+@keyframes scaleInBounce {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Magical Effects */
+@keyframes magicGlow {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 20px var(--shadow-light);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 
+            0 0 30px var(--primary-gold),
+            0 0 60px rgba(212, 175, 55, 0.5);
+    }
+    100% {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px var(--shadow-light);
+    }
+}
+
+@keyframes magicPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px var(--shadow-light);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 
+            0 0 30px var(--primary-gold),
+            0 0 60px rgba(212, 175, 55, 0.6);
+    }
+}
+
+@keyframes magicFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Sparkle Animations */
+@keyframes sparkle {
+    0%, 100% { 
+        opacity: 0; 
+        transform: scale(0) rotate(0deg);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1) rotate(180deg);
+    }
+}
+
+@keyframes sparkleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-40px) scale(0);
+    }
+}
+
+@keyframes sparkleBurst {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+    }
+}
+
+/* Shop Item Animations */
+@keyframes itemAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes itemHover {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        transform: translateY(-8px) scale(1.03);
+    }
+}
+
+@keyframes itemSelect {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Character Animations */
+@keyframes characterWalk {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-5px);
+    }
+}
+
+@keyframes characterJump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes characterSpin {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+/* House Selection Animations */
+@keyframes houseGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px var(--shadow-light);
+    }
+    50% {
+        box-shadow: 
+            0 0 30px var(--primary-gold),
+            0 0 60px rgba(212, 175, 55, 0.4);
+    }
+}
+
+@keyframes houseSelect {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1.05);
+    }
+}
+
+/* Notification Animations */
+@keyframes notificationSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes notificationSlideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes notificationBounce {
+    0%, 20%, 53%, 80%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    40%, 43% {
+        transform: translate3d(0, -30px, 0);
+    }
+    70% {
+        transform: translate3d(0, -15px, 0);
+    }
+    90% {
+        transform: translate3d(0, -4px, 0);
+    }
+}
+
+/* Modal Animations */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button Animations */
+@keyframes buttonPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 0 5px var(--shadow-light);
+    }
+    50% {
+        box-shadow: 0 0 20px var(--primary-gold);
+    }
+}
+
+@keyframes buttonShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Progress Bar Animations */
+@keyframes progressFill {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes progressGlow {
+    0%, 100% {
+        box-shadow: 0 0 5px var(--shadow-light);
+    }
+    50% {
+        box-shadow: 0 0 15px var(--primary-gold);
+    }
+}
+
+/* Inventory Animations */
+@keyframes itemAdd {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes itemRemove {
+    0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(180deg);
+    }
+}
+
+@keyframes itemSort {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Shop Navigation Animations */
+@keyframes shopTransition {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes shopExit {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+}
+
+/* Achievement Animations */
+@keyframes achievementUnlock {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(0deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes achievementGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px var(--shadow-light);
+    }
+    50% {
+        box-shadow: 
+            0 0 30px var(--primary-gold),
+            0 0 60px rgba(212, 175, 55, 0.6);
+    }
+}
+
+/* Level Up Animations */
+@keyframes levelUp {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(50px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes levelUpConfetti {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-100px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-200px) scale(0);
+    }
+}
+
+/* Currency Animations */
+@keyframes galleonCount {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes galleonGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px var(--shadow-light);
+    }
+    50% {
+        box-shadow: 0 0 25px var(--primary-gold);
+    }
+}
+
+/* Energy Animations */
+@keyframes energyRegen {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes energyPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Time Animations */
+@keyframes timeTick {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive Animations */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Animation Classes */
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-fade-out {
+    animation: fadeOut 0.5s ease-in-out;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.5s ease-in-out;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.5s ease-in-out;
+}
+
+.animate-slide-in-up {
+    animation: slideInUp 0.5s ease-in-out;
+}
+
+.animate-slide-in-down {
+    animation: slideInDown 0.5s ease-in-out;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s ease-in-out;
+}
+
+.animate-scale-out {
+    animation: scaleOut 0.3s ease-in-out;
+}
+
+.animate-magic-glow {
+    animation: magicGlow 2s ease-in-out infinite;
+}
+
+.animate-magic-pulse {
+    animation: magicPulse 1.5s ease-in-out infinite;
+}
+
+.animate-magic-float {
+    animation: magicFloat 3s ease-in-out infinite;
+}
+
+.animate-sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-item-appear {
+    animation: itemAppear 0.5s ease-out;
+}
+
+.animate-item-hover {
+    animation: itemHover 0.3s ease-out forwards;
+}
+
+.animate-character-walk {
+    animation: characterWalk 2s ease-in-out infinite;
+}
+
+.animate-character-jump {
+    animation: characterJump 1s ease-in-out;
+}
+
+.animate-character-spin {
+    animation: characterSpin 1s ease-in-out;
+}
+
+.animate-house-glow {
+    animation: houseGlow 2s ease-in-out infinite;
+}
+
+.animate-notification-bounce {
+    animation: notificationBounce 1s ease-in-out;
+}
+
+.animate-button-pulse {
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+.animate-button-glow {
+    animation: buttonGlow 2s ease-in-out infinite;
+}
+
+.animate-progress-fill {
+    animation: progressFill 1s ease-in-out;
+}
+
+.animate-achievement-unlock {
+    animation: achievementUnlock 1s ease-out;
+}
+
+.animate-level-up {
+    animation: levelUp 1s ease-out;
+}
+
+.animate-galleon-count {
+    animation: galleonCount 0.5s ease-in-out;
+}
+
+.animate-energy-pulse {
+    animation: energyPulse 2s ease-in-out infinite;
+}
+
+.animate-time-tick {
+    animation: timeTick 1s ease-in-out;
+}
+
+/* Staggered Animations */
+.animate-stagger-1 { animation-delay: 0.1s; }
+.animate-stagger-2 { animation-delay: 0.2s; }
+.animate-stagger-3 { animation-delay: 0.3s; }
+.animate-stagger-4 { animation-delay: 0.4s; }
+.animate-stagger-5 { animation-delay: 0.5s; }
+
+/* Hover Effects */
+.hover-lift:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 20px var(--shadow-light);
+    transition: box-shadow 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.hover-rotate:hover {
+    transform: rotate(5deg);
+    transition: transform 0.3s ease;
+}
+
+/* Transition Utilities */
+.transition-fast {
+    transition: all 0.2s ease;
+}
+
+.transition-normal {
+    transition: all 0.3s ease;
+}
+
+.transition-slow {
+    transition: all 0.5s ease;
+}
+
+.transition-bounce {
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.transition-elastic {
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Job System Animations */
+@keyframes jobComplete {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+    }
+}
+
+@keyframes jobCooldown {
+    0% {
+        opacity: 1;
+        filter: grayscale(0%);
+    }
+    100% {
+        opacity: 0.6;
+        filter: grayscale(100%);
+    }
+}
+
+@keyframes jobReward {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes workStreak {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(5deg);
+    }
+    75% {
+        transform: rotate(-5deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.animate-job-complete {
+    animation: jobComplete 0.6s ease-out;
+}
+
+.animate-job-cooldown {
+    animation: jobCooldown 0.3s ease-in-out;
+}
+
+.animate-job-reward {
+    animation: jobReward 0.5s ease-out;
+}
+
+.animate-work-streak {
+    animation: workStreak 0.5s ease-in-out;
+}
